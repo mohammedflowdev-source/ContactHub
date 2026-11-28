@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ContactHub - your smart contact manager.">
+  <title>ContactHub — Smart Contact Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="ContactHub home">
+        <span class="brand-mark"><i class="fa-solid fa-address-book"></i></span>
+        <span class="brand-copy"><strong>Contact<span>Hub</span></strong><small>Smart Contact Manager</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="primary-btn" id="openModalBtn"><i class="fa-solid fa-plus"></i> Add Contact</button>
+        <button class="icon-button" id="notificationBtn" aria-label="Notifications" title="Notifications"><i
+            class="fa-solid fa-bell"></i></button>
+        <button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings"><i
+            class="fa-solid fa-gear"></i></button>
+        <div class="profile-avatar" title="Your profile">M</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="stats-grid" aria-label="Contact statistics">
+      <article class="stat-card">
+        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <p>TOTAL</p><strong id="statTotal">0</strong>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon orange"><i class="fa-solid fa-star"></i></div>
+        <div>
+          <p>FAVORITES</p><strong id="statFavorites">0</strong>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon red"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div>
+          <p>EMERGENCY</p><strong id="statEmergency">0</strong>
+        </div>
+      </article>
+    </section>
+
+    <div class="content-layout">
+      <section class="contacts-main">
+        <div class="section-heading">
+          <div>
+            <h1 id="sectionTitle">All Contacts</h1>
+            <p id="sectionSubtitle">Manage and organize your <span id="headingCount">0</span> contacts</p>
+          </div>
+          <div class="view-actions">
+            <button class="filter-chip active" data-view="all" id="allViewBtn">All</button>
+            <button class="filter-chip" data-view="favorites" id="favoritesViewBtn"><i class="fa-solid fa-star"></i>
+              Favorites</button>
+            <button class="filter-chip" data-view="emergency" id="emergencyViewBtn"><i
+                class="fa-solid fa-heart-pulse"></i> Emergency</button>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="searchInput" placeholder="Search by name, phone, or email..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+
+        <div class="contacts-grid" id="contactsContainer" aria-live="polite"></div>
+      </section>
+
+      <aside class="side-panels">
+        <section class="side-panel favorites-panel">
+          <div class="panel-heading">
+            <div class="panel-icon orange"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <h2>Favorites</h2>
+              <p>Quick access to starred contacts</p>
+            </div>
+          </div>
+          <div class="panel-content" id="favoritesPreview">
+            <p class="panel-empty">No favorites yet</p>
+          </div>
+          <button class="panel-link" data-view="favorites">View favorites <i
+              class="fa-solid fa-arrow-right"></i></button>
+        </section>
+
+        <section class="side-panel emergency-panel">
+          <div class="panel-heading">
+            <div class="panel-icon red"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div>
+              <h2>Emergency</h2>
+              <p>Important contacts for urgent calls</p>
+            </div>
+          </div>
+          <div class="panel-content" id="emergencyPreview">
+            <p class="panel-empty">No emergency contacts</p>
+          </div>
+          <button class="panel-link" data-view="emergency">View emergency contacts <i
+              class="fa-solid fa-arrow-right"></i></button>
+        </section>
+      </aside>
+    </div>
+
+    <footer>Made for the people who matter.</footer>
+  </main>
+
+  <div class="modal-overlay" id="contactModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">CONTACT DETAILS</span>
+          <h2 id="modalTitle">Add New Contact</h2>
+          <p>Save someone's details to your contact hub.</p>
+        </div>
+        <button class="close-button" id="closeModalBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="contactName">Full name <span>*</span></label>
+          <div class="input-wrap"><i class="fa-regular fa-user"></i><input id="contactName" type="text"
+              placeholder="e.g. Alex Morgan" maxlength="70" required></div>
+          <small class="error-message" id="nameError"></small>
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Phone number <span>*</span></label>
+          <div class="input-wrap"><i class="fa-solid fa-phone"></i><input id="contactPhone" type="tel"
+              placeholder="e.g. +1 555 123 4567" maxlength="25" required></div>
+          <small class="error-message" id="phoneError"></small>
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email address <span>*</span></label>
+          <div class="input-wrap"><i class="fa-regular fa-envelope"></i><input id="contactEmail" type="email"
+              placeholder="e.g. alex@example.com" maxlength="100" required></div>
+          <small class="error-message" id="emailError"></small>
+        </div>
+        <div class="form-options">
+          <label class="check-option"><input type="checkbox" id="contactFavorite"><span class="custom-check"></span><i
+              class="fa-solid fa-star"></i> Add to favorites</label>
+          <label class="check-option emergency-check"><input type="checkbox" id="contactEmergency"><span
+              class="custom-check"></span><i class="fa-solid fa-heart-pulse"></i> Emergency contact</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="primary-btn" id="submitBtn"><i class="fa-solid fa-plus"></i> Add Contact</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
